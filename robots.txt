@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /videos/
+Disallow: /gpt/
+
+Sitemap: https://szhatchenko.github.io/sitemap.xml

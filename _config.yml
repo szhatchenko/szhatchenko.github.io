@@ -1,0 +1,6 @@
+url: "https://szhatchenko.github.io"
+
+# Content fragments under text/ are pulled into pages via include_relative
+# and must not be served as standalone duplicate pages.
+exclude:
+  - text

@@ -1,0 +1,22 @@
+{%- assign seo_base = site.url | default: 'https://szhatchenko.github.io' -%}
+{%- if page.canonical -%}
+  {%- assign seo_canonical = page.canonical -%}
+  {%- unless seo_canonical contains '://' -%}
+    {%- assign seo_canonical = seo_base | append: seo_canonical -%}
+  {%- endunless -%}
+{%- else -%}
+  {%- assign seo_canonical = seo_base | append: page.url -%}
+{%- endif -%}
+<link rel="canonical" href="{{ seo_canonical }}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Sergey Zhatchenko" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:title" content="{{ page.title | default: 'Sergey Zhatchenko' }}" />
+<meta property="og:description" content="{{ page.description | default: page.title }}" />
+<meta property="og:url" content="{{ seo_canonical }}" />
+{%- if page.og-image -%}
+<meta property="og:image" content="{{ seo_base }}{{ page.og-image }}" />
+<meta name="twitter:card" content="summary_large_image" />
+{%- else -%}
+<meta name="twitter:card" content="summary" />
+{%- endif -%}
